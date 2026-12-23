@@ -14,15 +14,21 @@ interface Props {
   description?: string;
   ogType?: 'website' | 'article';
   image?: string;
+  lang?: 'en' | 'de';
+  translation?: { en: string; de: string };
+  noindex?: boolean;
 }
 
 const siteName = SITE.title;
 
 const {
   title = siteName,
-  description = SITE.description,
+  lang = 'en',
+  description = lang === 'de' ? SITE.descriptionDe : SITE.description,
   ogType = 'website',
   image,
+  translation,
+  noindex = false,
 } = Astro.props;
 
 // `Astro.site` comes from `site` in astro.config.mjs; fall back to the
@@ -33,14 +39,19 @@ const imageURL = image ? new URL(image, siteBase) : new URL(withBase(SITE.ogImag
 const fullTitle = title === siteName ? title : `${title} — ${siteName}`;
 
 const currentPath = Astro.url.pathname;
+const nav = NAV_ITEMS[lang];
+const home = nav[0].href;
+const contact = nav[2].href;
+const otherLang = lang === 'de' ? 'en' : 'de';
+const otherPath = translation?.[otherLang] ?? NAV_ITEMS[otherLang][0].href;
 const isActive = (href: string) => {
   const full = withBase(href);
-  return href === '/' ? currentPath === full : currentPath.startsWith(full);
+  return currentPath.replace(/\/$/, '') === full.replace(/\/$/, '');
 };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -50,11 +61,19 @@ const isActive = (href: string) => {
     <link rel="icon" href={withBase('/favicon.ico')} />
     <link rel="canonical" href={canonicalURL} />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
-    <link rel="alternate" type="application/rss+xml" title={siteName} href={withBase('/rss.xml')} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {translation && (
+      <>
+        <link rel="alternate" hreflang="en" href={new URL(withBase(translation.en), siteBase)} />
+        <link rel="alternate" hreflang="de" href={new URL(withBase(translation.de), siteBase)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(withBase(translation.en), siteBase)} />
+      </>
+    )}
     <title>{fullTitle}</title>
 
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -74,20 +93,23 @@ const isActive = (href: string) => {
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href={withBase('/')} aria-label={`${siteName} home`}>
+      <a class="brand" href={withBase(home)} aria-label={lang === 'de' ? `${siteName} Startseite` : `${siteName} home`}>
         <span class="brand-mark" aria-hidden="true"></span>
         <span>{siteName}</span>
       </a>
-      <nav class="site-nav" aria-label="Main navigation">
+      <nav class="site-nav" aria-label={lang === 'de' ? 'Hauptnavigation' : 'Main navigation'}>
         {
-          NAV_ITEMS.map((item) => (
+          nav.map((item) => (
             <a href={withBase(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
               {item.label}
             </a>
           ))
         }
+        <a href={withBase(otherPath)} lang={otherLang} hreflang={otherLang} aria-label={otherLang === 'de' ? 'Deutsch' : 'English'}>
+          {otherLang === 'de' ? 'DE' : 'EN'}
+        </a>
       </nav>
-      <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>
+      <button class="theme-toggle" type="button" aria-label={lang === 'de' ? 'Farbschema umschalten' : 'Toggle color theme'} data-theme-toggle>
         <span aria-hidden="true"></span>
       </button>
     </header>
@@ -98,8 +120,11 @@ const isActive = (href: string) => {
 
     <footer class="site-footer">
       <p>{SITE.footerText}</p>
-      <a href={withBase('/contact/')}>Contact Us</a>
-      <!-- <a href="https://almanac.p4ni.com" target="_blank" rel="noopener noreferrer">Almanac ↗</a> -->
+      <nav class="footer-links" aria-label={lang === 'de' ? 'Rechtliches und Kontakt' : 'Legal and contact'}>
+        <a href={withBase(contact)}>{lang === 'de' ? 'Kontakt' : 'Contact Us'}</a>
+        <a href={withBase('/impressum/')} lang="de">Impressum</a>
+        <a href={withBase('/datenschutz/')} lang="de">Datenschutz</a>
+      </nav>
     </footer>
 
     <script>
