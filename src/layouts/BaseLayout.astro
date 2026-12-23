@@ -105,13 +105,15 @@ const isActive = (href: string) => {
             </a>
           ))
         }
-        <a href={withBase(otherPath)} lang={otherLang} hreflang={otherLang} aria-label={otherLang === 'de' ? 'Deutsch' : 'English'}>
+      </nav>
+      <div class="site-controls">
+        <a class="language-toggle" href={withBase(otherPath)} lang={otherLang} hreflang={otherLang} aria-label={otherLang === 'de' ? 'Deutsch' : 'English'} title={otherLang === 'de' ? 'Deutsch' : 'English'}>
           {otherLang === 'de' ? 'DE' : 'EN'}
         </a>
-      </nav>
-      <button class="theme-toggle" type="button" aria-label={lang === 'de' ? 'Farbschema umschalten' : 'Toggle color theme'} data-theme-toggle>
-        <span aria-hidden="true"></span>
-      </button>
+        <button class="theme-toggle" type="button" aria-label={lang === 'de' ? 'Farbschema umschalten' : 'Toggle color theme'} data-theme-toggle>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
     </header>
 
     <main>
