@@ -984,14 +984,45 @@ pre code {
   flex-wrap: wrap;
   gap: 0.6rem 1rem;
 }
+.legal-page-head,
 .legal-copy {
   max-width: 76ch;
 }
-.legal-copy h2 {
-  margin-top: 1.65rem;
+.legal-page-head {
+  padding-block: clamp(1.25rem, 3vw, 2rem) 1rem;
 }
-.legal-draft {
-  border: var(--hairline);
-  padding: 1rem;
-  margin-bottom: 1.5rem;
+.legal-page-head::after {
+  display: none;
+}
+.legal-page-head .eyebrow {
+  margin-bottom: 0.4rem;
+}
+.legal-page-head h1,
+.legal-copy h2 {
+  max-width: none;
+  font-family: var(--font-body);
+  font-variation-settings: normal;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+.legal-page-head h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.legal-copy {
+  padding-block: 1.25rem 2rem;
+  font-size: 1rem;
+}
+.legal-copy h2 {
+  margin: 1.25rem 0 0.35rem;
+  font-size: 1.125rem;
+}
+.legal-copy h2:first-child {
+  margin-top: 0;
+}
+.legal-copy p {
+  margin: 0 0 0.75rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
