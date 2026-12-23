@@ -983,24 +983,27 @@ pre code {
 }
 
 .site-controls .language-toggle {
-  display: grid;
-  width: 2.35rem;
-  height: 2.35rem;
-  place-items: center;
+  display: inline-flex;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding-inline: 0.75rem;
+  align-items: center;
+  justify-content: center;
   flex: none;
-  border: var(--hairline);
-  border-radius: 50%;
-  background: var(--color-bg);
-  font-size: 0.78rem;
-  font-weight: 600;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
   color: var(--color-text);
-  transition: border-color 180ms ease, color 180ms ease;
+  transition: opacity 200ms ease, color 200ms ease;
 }
 
 .site-controls .language-toggle:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  color: var(--color-text);
   background-size: 0;
+  opacity: 0.9;
 }
 
 .site-controls .theme-toggle {
