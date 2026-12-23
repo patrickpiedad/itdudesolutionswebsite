@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
 ---
 
 <BaseLayout
+  translation={{ en: '/contact/', de: '/de/kontakt/' }}
   title="Contact"
   description="Get in touch with IT Dude Solutions for IT support, Microsoft 365, cloud solutions, and cybersecurity."
 >
@@ -97,6 +99,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           </label>
         </div>
 
+        <p class="form-note">Your details will be used to respond to your inquiry. See our <a href={withBase('/datenschutz/')}>privacy notice</a>. Please do not include passwords or sensitive information.</p>
         <div class="form-actions">
           <button class="button" type="submit">Send message</button>
           <p class="form-note">We usually reply within one business day.</p>

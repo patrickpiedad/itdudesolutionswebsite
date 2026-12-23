@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { withBase } from '../../../lib/url';
+---
+<BaseLayout lang="de" title="Kontakt" description="Kontaktieren Sie IT Dude Solutions für IT-Support, Microsoft 365, Cloud-Lösungen und IT-Sicherheit." translation={{ en: '/contact/', de: '/de/kontakt/' }}>
+  <section class="page-head section">
+    <p class="eyebrow">Kontakt</p>
+    <h1>Lassen Sie uns über IT sprechen.</h1>
+    <p class="lead">Haben Sie Fragen oder benötigen Sie IT-Support? Ob Microsoft 365, Cloud-Lösungen, IT-Sicherheit oder allgemeine IT-Dienstleistungen: Wir helfen Ihnen gerne.</p>
+  </section>
+  <section class="section prose-grid">
+    <div><p class="eyebrow">Informationen</p><h2>So erreichen Sie uns.</h2></div>
+    <div class="prose-stack">
+      <div><h3>E-Mail</h3><p><a href="mailto:info@itdudesolutions.de">info@itdudesolutions.de</a></p></div>
+      <div><h3>Telefon</h3><p><a href="tel:+491716979474">+49 1716 979474</a></p></div>
+      <div><h3>Standort</h3><p>Regensburg, Deutschland</p></div>
+    </div>
+  </section>
+  <section class="section prose-grid contact-form-section">
+    <div><p class="eyebrow">Nachricht senden</p><h2>Wie können wir Ihnen helfen?</h2></div>
+    <div class="contact-form-wrap">
+      <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="visually-hidden"><label>Bitte lassen Sie dieses Feld leer: <input name="bot-field" /></label></p>
+        <div class="field-row">
+          <label><span>Name</span><input type="text" name="name" placeholder="Ihr Name" required /></label>
+          <label><span>E-Mail</span><input type="email" name="email" placeholder="name@beispiel.de" required /></label>
+        </div>
+        <div class="field-row single">
+          <label><span>Unternehmen</span><input type="text" name="company" placeholder="Ihr Unternehmen oder Ihre Organisation" /></label>
+        </div>
+        <div class="field-row single">
+          <label><span>Nachricht</span><textarea name="message" rows="6" placeholder="Beschreiben Sie Ihr Projekt, Ihr Problem oder Ihre Frage" required></textarea></label>
+        </div>
+        <p class="form-note">Ihre Angaben verwenden wir zur Bearbeitung Ihrer Anfrage. Weitere Informationen in unserer <a href={withBase('/datenschutz/')}>Datenschutzerklärung</a>. Bitte keine Passwörter oder vertraulichen Daten eingeben.</p>
+        <div class="form-actions">
+          <button class="button" type="submit">Nachricht senden</button>
+          <p class="form-note">Wir antworten in der Regel innerhalb eines Werktages.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section class="section prose-grid">
+    <div><p class="eyebrow">Antwortzeit</p><h2>Verlässliche Kommunikation.</h2></div>
+    <div class="prose-stack"><p>Wir bemühen uns, innerhalb eines Werktages zu antworten. Rufen Sie uns bei dringenden Anliegen bitte an, anstatt eine E-Mail zu senden.</p></div>
+  </section>
+</BaseLayout>

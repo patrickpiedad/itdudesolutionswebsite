@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
+---
+<BaseLayout lang="de" title="IT-Support für Regensburg" translation={{ en: '/', de: '/de/' }}>
+  <section class="hero section">
+    <p class="eyebrow">IT einfach gemacht</p>
+    <h1>Ihr IT-Partner vor Ort</h1>
+    <p class="lead">
+      Zuverlässiger IT-Support, Microsoft 365, Cloud-Lösungen und IT-Sicherheit für kleine Unternehmen in Regensburg und Umgebung.
+    </p>
+    <div class="action-row" aria-label="Kontakt">
+      <a class="button" href={withBase('/de/kontakt/')}>Kontakt aufnehmen</a>
+    </div>
+  </section>
+  <section class="section split-overview" aria-label="Leistungen">
+    <div>
+      <p class="eyebrow">Leistungen</p>
+      <h2>Professioneller IT-Support, abgestimmt auf kleine Unternehmen.</h2>
+    </div>
+    <div class="feature-list">
+      <article>
+        <h3>IT-Support</h3>
+        <p>Schnelle Hilfe bei alltäglichen IT-Problemen, Benutzerverwaltung, Geräten, Druckern, Netzwerken und laufender IT-Betreuung.</p>
+      </article>
+      <article>
+        <h3>Microsoft 365 &amp; Cloud</h3>
+        <p>Sichere Einrichtung von Microsoft 365, E-Mail-Migration, Cloud-Speicher, Zusammenarbeit und Identitätsverwaltung.</p>
+      </article>
+      <article>
+        <h3>IT-Sicherheit &amp; Datensicherung</h3>
+        <p>Schützen Sie Ihr Unternehmen mit Multifaktor-Authentifizierung, Endgerätesicherheit, zuverlässigen Backups und bewährten Sicherheitsmaßnahmen.</p>
+      </article>
+    </div>
+  </section>
+  <section class="section index-feed" aria-labelledby="why-itdudesolutions">
+    <div class="section-heading">
+      <p class="eyebrow">Warum IT Dude Solutions?</p>
+      <h2 id="why-itdudesolutions">Einfache IT</h2>
+    </div>
+    <div>
+      <p>Technik soll Ihr Unternehmen unterstützen, nicht ausbremsen. IT Dude Solutions bietet praxisnahen, zuverlässigen Support mit klarer Kommunikation und langfristigen Lösungen, die zu Ihrem Unternehmen passen, ohne unnötige Komplexität.</p>
+    </div>
+  </section>
+  <section class="section split-overview" aria-labelledby="service-area">
+    <div>
+      <p class="eyebrow">Vor Ort &amp; Remote</p>
+      <h2 id="service-area">IT-Betreuung für Regensburg und die Region.</h2>
+    </div>
+    <div>
+      <p>Ob Sie Unterstützung für ein einzelnes Projekt oder eine laufende IT-Betreuung benötigen: Wir helfen Ihnen sowohl aus der Ferne als auch vor Ort in Regensburg und Umgebung.</p>
+    </div>
+  </section>
+</BaseLayout>
