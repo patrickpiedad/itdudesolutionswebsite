@@ -974,7 +974,66 @@ pre code {
   }
 }
 
-/* Keep legal navigation readable on narrow displays. */
+/* Keep navigation centered with language and theme controls separate. */
+.site-controls {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 0.45rem;
+}
+
+.site-controls .language-toggle {
+  display: inline-flex;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding-inline: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  color: var(--color-text);
+  transition: opacity 200ms ease, color 200ms ease;
+}
+
+.site-controls .language-toggle:hover {
+  color: var(--color-text);
+  background-size: 0;
+  opacity: 0.9;
+}
+
+.site-controls .theme-toggle {
+  flex: none;
+}
+
+@media (min-width: 761px) {
+  .site-header {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .site-header .brand {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-controls {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  /* Prevent long German words in design-sized headings from overflowing phones. */
+  html:lang(de) main h1,
+  html:lang(de) main h2,
+  html:lang(de) main h3 {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Keep footer links readable on narrow displays. */
 .site-footer {
   flex-wrap: wrap;
   align-items: baseline;
@@ -982,10 +1041,16 @@ pre code {
 .footer-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.6rem 1rem;
 }
-.legal-page-head,
-.legal-copy {
+@media (max-width: 760px) {
+  .footer-links {
+    justify-content: flex-start;
+  }
+}
+/* Match the site's shared left edge; only the prose has a reading width. */
+.legal-copy > p {
   max-width: 76ch;
 }
 .legal-page-head {
