@@ -4,7 +4,7 @@ Static bilingual business website for IT Dude Solutions, serving Regensburg and 
 
 ## Development
 
-Requires Node.js 22.12 or later.
+Use Node.js 24 (`nvm use` with the committed `.nvmrc`). Astro requires at least Node.js 22.23.4; local clean install, checks and build passed on Node.js 24.24.0. Netlify reads `.nvmrc` from the site base directory to select the build runtime; verify that no conflicting `NODE_VERSION` override is set in Netlify. See [Netlify build dependencies](https://docs.netlify.com/build/configure-builds/manage-dependencies/).
 
 ```sh
 npm ci
